@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterFast – Logiciel de gestion pour le bâtiment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563EB;
+      --blue-dark: #1E40AF;
+      --blue-light: #EFF6FF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --green: #16A34A;
+      --orange: #EA580C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ──────────── BUTTONS ──────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+    .btn-outline:hover { background: var(--blue-light); }
+    .btn-white {
+      background: #fff;
+      color: var(--blue);
+    }
+    .btn-white:hover { background: #f0f4ff; }
+    .btn-lg { padding: 16px 32px; font-size: 17px; }
+
+    /* ──────────── NAVBAR ──────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .nav-link:hover { background: var(--bg); }
+    .nav-link svg { width: 14px; height: 14px; opacity: .6; }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 260px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+      padding: 12px;
+    }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+      transition: background .15s;
+    }
+    .dropdown a:hover { background: var(--bg); color: var(--blue); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .nav-login {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background .15s;
+    }
+    .nav-login:hover { background: var(--bg); }
+
+    /* ──────────── BANNER ──────────── */
+    .top-banner {
+      background: linear-gradient(90deg, #1E40AF, #2563EB);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .top-banner a { color: #93C5FD; text-decoration: underline; }
+
+    /* ──────────── HERO ──────────── */
+    .hero {
+      background: linear-gradient(160deg, #EFF6FF 0%, #fff 60%);
+      padding: 90px 0 80px;
+      overflow: hidden;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .stars { color: #FBBF24; letter-spacing: -2px; }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 22px;
+      letter-spacing: -1.5px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+    .hero-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .hero-bullet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .hero-bullet::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      background: #DCFCE7;
+      color: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-visual {
+      position: relative;
+    }
+    .hero-mockup {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(37,99,235,.18);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mockup-header {
+      background: var(--blue);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mockup-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.4);
+    }
+    .mockup-title { color: #fff; font-size: 13px; font-weight: 600; }
+    .mockup-body { padding: 20px; }
+    .mockup-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .mockup-card {
+      flex: 1;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .mockup-card-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .mockup-card-value { font-size: 22px; font-weight: 800; color: var(--text); }
+    .mockup-card-value.blue { color: var(--blue); }
+    .mockup-card-value.green { color: var(--green); }
+    .mockup-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .mockup-bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 4px;
+    }
+    .mockup-list-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .mockup-avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+    .status-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .status-badge.sent { background: #DCFCE7; color: var(--green); }
+    .status-badge.pending { background: #FEF9C3; color: #854D0E; }
+
+    /* ──────────── SOCIAL PROOF ──────────── */
+    .social-proof {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+      background: #fff;
+    }
+    .social-proof-inner {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .sp-stat {
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .sp-number {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .sp-label { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+    .sp-divider { width: 1px; height: 60px; background: var(--border); flex-shrink: 0; }
+    .sp-logos {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .sp-logo {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      opacity: .7;
+      letter-spacing: -.3px;
+    }
+
+    /* ──────────── SECTION TITLES ──────────── */
+    .section { padding: 80px 0; }
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+    .section-title span { color: var(--blue); }
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .section-head { margin-bottom: 52px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-sub { margin: 0 auto; }
+
+    /* ──────────── HOW IT WORKS ──────────── */
+    .how-bg { background: var(--bg); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .tab-content h3 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+    .tab-content p { color: var(--text-muted); font-size: 16px; margin-bottom: 24px; }
+    .tab-feature-list { display: flex; flex-direction: column; gap: 12px; }
+    .tab-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .tab-feature-icon {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--blue-light); color: var(--blue);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; margin-top: 1px;
+    }
+    .tab-screen {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .screen-header {
+      background: var(--blue);
+      padding: 12px 18px;
+      display: flex;
+      gap: 6px;
+    }
+    .screen-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); }
+    .screen-body { padding: 20px; }
+    .screen-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: var(--bg);
+      font-size: 13px;
+    }
+    .screen-row strong { font-weight: 700; }
+    .screen-amount { font-weight: 700; color: var(--blue); }
+
+    /* ──────────── FEATURES ──────────── */
+    .features-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 40px;
+      gap: 0;
+    }
+    .feat-tab {
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all .2s;
+    }
+    .feat-tab.active { color: var(--blue); border-color: var(--blue); }
+    .feat-panel { display: none; }
+    .feat-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .feat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .feat-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,.1); transform: translateY(-2px); }
+    .feat-card-icon {
+      width: 44px; height: 44px; background: var(--blue-light); color: var(--blue);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 14px;
+    }
+    .feat-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .feat-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ──────────── PRICING ──────────── */
+    .pricing-bg { background: var(--bg); }
+    .pricing-toggle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .toggle-label { font-size: 15px; font-weight: 600; color: var(--text-muted); }
+    .toggle-label.active { color: var(--blue); }
+    .toggle-switch {
+      width: 52px; height: 28px; background: var(--blue); border-radius: 999px;
+      position: relative; cursor: pointer;
+    }
+    .toggle-knob {
+      position: absolute; top: 3px; width: 22px; height: 22px; background: #fff; border-radius: 50%;
+      transition: left .2s;
+    }
+    .toggle-knob.left { left: 3px; }
+    .toggle-knob.right { left: 27px; }
+    .annual-badge {
+      background: #DCFCE7; color: var(--green); font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      position: relative;
+    }
+    .pricing-card.popular {
+      border-color: var(--blue);
+      box-shadow: 0 12px 48px rgba(37,99,235,.15);
+      transform: scale(1.03);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pricing-tier { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-muted); margin-bottom: 6px; }
+    .pricing-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .pricing-price {
+      display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px;
+    }
+    .pricing-amount { font-size: 42px; font-weight: 900; color: var(--text); }
+    .pricing-currency { font-size: 20px; font-weight: 700; color: var(--text-muted); }
+    .pricing-period { font-size: 14px; color: var(--text-muted); }
+    .pricing-note { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+    .pricing-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .pricing-feature {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 14px; margin-bottom: 10px;
+    }
+    .pricing-feature::before {
+      content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .pricing-cta { display: block; text-align: center; margin-top: 24px; }
+    .free-plan {
+      max-width: 960px;
+      margin: 28px auto 0;
+      background: #fff;
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .free-plan-left h4 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .free-plan-left p { font-size: 14px; color: var(--text-muted); }
+
+    /* ──────────── TESTIMONIALS ──────────── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    }
+    .testimonial-stars { color: #FBBF24; font-size: 18px; margin-bottom: 14px; }
+    .testimonial-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--blue);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 700; }
+    .testimonial-company { font-size: 12px; color: var(--text-muted); }
+
+    /* ──────────── CTA BANNER ──────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      border-radius: 24px;
+      padding: 60px 48px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-banner h2 { font-size: 36px; font-weight: 800; margin-bottom: 14px; }
+    .cta-banner p { font-size: 18px; opacity: .85; margin-bottom: 32px; }
+    .cta-banner-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ──────────── FAQ ──────────── */
+    .faq-list { max-width: 740px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      gap: 16px;
+    }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--blue-light); color: var(--blue);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+      transition: transform .2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s, padding .3s;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-bottom: 20px;
+    }
+    .faq-answer p { color: var(--text-muted); font-size: 15px; line-height: 1.7; }
+
+    /* ──────────── FOOTER ──────────── */
+    .footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer-brand-icon {
+      width: 32px; height: 32px; background: var(--blue); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 16px;
+    }
+    .footer-desc { font-size: 14px; line-height: 1.7; color: #94A3B8; margin-bottom: 20px; }
+    .footer-contact { font-size: 14px; color: #94A3B8; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .footer-col h5 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 14px; color: #94A3B8; transition: color .15s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 13px; color: #64748B; }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 13px; color: #64748B; transition: color .15s; }
+    .footer-legal a:hover { color: #94A3B8; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px; background: #1E293B; color: #94A3B8;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; transition: all .2s;
+    }
+    .social-btn:hover { background: var(--blue); color: #fff; }
+    .trust-logos {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .trust-logo {
+      background: #1E293B;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    /* ──────────── CALLBACK STRIP ──────────── */
+    .callback-strip {
+      background: #EFF6FF;
+      border-top: 1px solid #DBEAFE;
+      border-bottom: 1px solid #DBEAFE;
+      padding: 28px 0;
+    }
+    .callback-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .callback-text h4 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .callback-text p { font-size: 14px; color: var(--text-muted); }
+
+    /* ──────────── RESPONSIVE ──────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .hero-visual { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.popular { transform: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .tab-panel.active { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .section-title { font-size: 28px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .social-proof-inner { justify-content: center; }
+      .sp-divider { display: none; }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  🎯 Webinaire le <strong>14 janvier 2026</strong> — Découvrez les nouvelles fonctionnalités InterFast.
+  <a href="#">Je m'inscris gratuitement →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a class="logo" href="#">
+        <div class="logo-icon">IF</div>
+        InterFast
+      </a>
+
+      <div class="nav-links">
+        <div class="nav-item">
+          <div class="nav-link">
+            Fonctionnalités
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </div>
+          <div class="dropdown">
+            <a href="#">Gestion commerciale</a>
+            <a href="#">Gestion opérationnelle</a>
+            <a href="#">Comptabilité & trésorerie</a>
+            <a href="#">Gestion de documents</a>
+            <a href="#">Intelligence artificielle</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-link">
+            Pour qui ?
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </div>
+          <div class="dropdown">
+            <a href="#">Plombiers</a>
+            <a href="#">Électriciens</a>
+            <a href="#">CVC / Chauffagistes</a>
+            <a href="#">Énergies renouvelables</a>
+            <a href="#">Multi-techniques</a>
+            <a href="#">Couvreurs</a>
+            <a href="#">Menuisiers</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-link">
+            Ressources
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </div>
+          <div class="dropdown">
+            <a href="#">Blog</a>
+            <a href="#">Guides pratiques</a>
+            <a href="#">Calculateurs</a>
+            <a href="#">Modèles de rapports</a>
+            <a href="#">Témoignages clients</a>
+            <a href="#">Intégrations</a>
+            <a href="#">API & documentation</a>
+          </div>
+        </div>
+
+        <a href="#pricing" class="nav-link">Tarifs</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Connexion</a>
+        <a href="#" class="btn btn-primary">Essai gratuit</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="stars">★★★★★</span>
+          Note 5/5 sur Google
+        </div>
+        <h1>Le logiciel de gestion pour les <span>entreprises du bâtiment</span></h1>
+        <p>Pilotez votre activité de A à Z depuis une seule application. Simple, rapide et adapté aux artisans et PME du bâtiment.</p>
+
+        <div class="hero-bullets">
+          <div class="hero-bullet">Devis professionnels en 5 minutes</div>
+          <div class="hero-bullet">Facturation & suivi des paiements</div>
+          <div class="hero-bullet">Planning et gestion des techniciens</div>
+          <div class="hero-bullet">Bons d'intervention digitaux</div>
+          <div class="hero-bullet">Connexion bancaire & export comptable</div>
+          <div class="hero-bullet">CRM clients intégré</div>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary btn-lg">Essai gratuit</a>
+          <a href="#" class="btn btn-outline btn-lg">Réserver une démo</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+            <div class="mockup-title">InterFast – Tableau de bord</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-row">
+              <div class="mockup-card">
+                <div class="mockup-card-label">Devis ce mois</div>
+                <div class="mockup-card-value blue">47</div>
+              </div>
+              <div class="mockup-card">
+                <div class="mockup-card-label">CA facturé</div>
+                <div class="mockup-card-value green">28 400 €</div>
+              </div>
+              <div class="mockup-card">
+                <div class="mockup-card-label">Interventions</div>
+                <div class="mockup-card-value">12</div>
+              </div>
+            </div>
+            <div style="padding: 0 0 12px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Derniers devis</div>
+              <div class="mockup-bar" style="margin-bottom:12px"><div class="mockup-bar-fill" style="width:78%"></div></div>
+              <div class="mockup-list-item">
+                <div class="mockup-avatar">MR</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Réfection toiture – M. Richard</div>
+                  <div style="font-size:11px;color:var(--text-muted)">1 850 € HT</div>
+                </div>
+                <span class="status-badge sent">Envoyé</span>
+              </div>
+              <div class="mockup-list-item">
+                <div class="mockup-avatar" style="background:#16A34A">AB</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Installation pompe à chaleur – Mme Blanc</div>
+                  <div style="font-size:11px;color:var(--text-muted)">4 200 € HT</div>
+                </div>
+                <span class="status-badge pending">En attente</span>
+              </div>
+              <div class="mockup-list-item">
+                <div class="mockup-avatar" style="background:#EA580C">PD</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Plomberie – M. Dupont</div>
+                  <div style="font-size:11px;color:var(--text-muted)">650 € HT</div>
+                </div>
+                <span class="status-badge sent">Envoyé</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof">
+  <div class="container">
+    <div class="social-proof-inner">
+      <div class="sp-stat">
+        <div class="sp-number">15 000+</div>
+        <div class="sp-label">professionnels utilisent InterFast</div>
+      </div>
+      <div class="sp-divider"></div>
+      <div class="sp-stat">
+        <div class="sp-number">8h</div>
+        <div class="sp-label">économisées par semaine en moyenne</div>
+      </div>
+      <div class="sp-divider"></div>
+      <div class="sp-stat">
+        <div class="sp-number">+50%</div>
+        <div class="sp-label">de devis signés</div>
+      </div>
+      <div class="sp-divider"></div>
+      <div class="sp-logos">
+        <span class="sp-logo">Pragmatik</span>
+        <span class="sp-logo">LFF</span>
+        <span class="sp-logo">CAPEB</span>
+        <span class="sp-logo">Renova</span>
+        <span class="sp-logo">Enfile ton bleu</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">Comment ça marche ?</div>
+      <div class="section-sub">Découvrez comment InterFast simplifie chaque étape de votre activité, du devis à l'encaissement.</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="quotes">Créer un devis</button>
+      <button class="tab-btn" data-tab="planning">Planifier</button>
+      <button class="tab-btn" data-tab="reports">Rapports terrain</button>
+      <button class="tab-btn" data-tab="migration">Migration</button>
+    </div>
+
+    <div id="tab-quotes" class="tab-panel active">
+      <div class="tab-content">
+        <h3>Un devis professionnel en 5 minutes</h3>
+        <p>Créez des devis complets et chiffrés directement chez le client depuis votre téléphone ou tablette. Envoyez-le par email en un clic.</p>
+        <div class="tab-feature-list">
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📋</div>
+            <div><strong>Bibliothèque de prix</strong> — Accédez à vos tarifs pré-enregistrés</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">✍️</div>
+            <div><strong>Signature électronique</strong> — Faites signer le devis sur place</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📤</div>
+            <div><strong>Envoi instantané</strong> — Par email ou SMS en un clic</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-screen">
+        <div class="screen-header">
+          <div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div>
+        </div>
+        <div class="screen-body">
+          <div style="font-size:14px;font-weight:800;margin-bottom:16px;color:var(--text)">Devis N° 2025-0142</div>
+          <div class="screen-row"><span>Fourniture et pose VMC</span><span class="screen-amount">1 200 € HT</span></div>
+          <div class="screen-row"><span>Main d'œuvre (8h)</span><span class="screen-amount">560 € HT</span></div>
+          <div class="screen-row"><span>Déplacement</span><span class="screen-amount">80 € HT</span></div>
+          <div style="border-top:2px solid var(--blue);margin:14px 0;padding-top:14px;display:flex;justify-content:space-between;font-size:15px;font-weight:800">
+            <span>Total TTC</span><span style="color:var(--blue)">2 208 € TTC</span>
+          </div>
+          <button style="width:100%;padding:12px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px">Envoyer au client →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-planning" class="tab-panel">
+      <div class="tab-content">
+        <h3>Planification simple et efficace</h3>
+        <p>Visualisez le planning de vos équipes, affectez les interventions et gérez les urgences en temps réel.</p>
+        <div class="tab-feature-list">
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📅</div>
+            <div><strong>Vue calendrier</strong> — Semaine, mois ou liste selon votre préférence</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">👥</div>
+            <div><strong>Multi-techniciens</strong> — Affectez plusieurs intervenants par chantier</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📍</div>
+            <div><strong>Géolocalisation</strong> — Suivez vos équipes en temps réel</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-screen">
+        <div class="screen-header"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-body">
+          <div style="font-size:14px;font-weight:800;margin-bottom:16px">Planning – Semaine du 3 mars</div>
+          <div class="screen-row"><span>🔧 Jean M. – Plomberie Dupont</span><span style="color:var(--green);font-weight:700">8h–12h</span></div>
+          <div class="screen-row"><span>⚡ Paul R. – Tableau électrique</span><span style="color:var(--blue);font-weight:700">9h–17h</span></div>
+          <div class="screen-row"><span>🏠 Marie L. – VMC résidence</span><span style="color:#EA580C;font-weight:700">13h–16h</span></div>
+          <div class="screen-row"><span>🔥 Ahmed K. – Chaudière gaz</span><span style="color:var(--green);font-weight:700">Demain 8h</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-reports" class="tab-panel">
+      <div class="tab-content">
+        <h3>Bons d'intervention digitaux sur mobile</h3>
+        <p>Vos techniciens remplissent leurs rapports depuis leur smartphone. Finis les papiers perdus et les saisies manuelles.</p>
+        <div class="tab-feature-list">
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📱</div>
+            <div><strong>Application mobile</strong> — iOS et Android, même hors connexion</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📷</div>
+            <div><strong>Photos & signatures</strong> — Documentez chaque intervention</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">📊</div>
+            <div><strong>Rapports Cerfa</strong> — Fiches déchets et documents réglementaires</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-screen">
+        <div class="screen-header"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-body">
+          <div style="font-size:14px;font-weight:800;margin-bottom:16px">Bon d'intervention #1024</div>
+          <div class="screen-row"><span>Technicien</span><strong>Jean Martin</strong></div>
+          <div class="screen-row"><span>Client</span><strong>M. Fontaine</strong></div>
+          <div class="screen-row"><span>Durée</span><strong>2h30</strong></div>
+          <div class="screen-row"><span>Statut</span><span style="color:var(--green);font-weight:700">✓ Signé</span></div>
+          <div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text-muted)">📷 3 photos ajoutées · 📝 Commentaires enregistrés</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-migration" class="tab-panel">
+      <div class="tab-content">
+        <h3>Migration facile depuis votre ancien logiciel</h3>
+        <p>Passez à InterFast sans perdre vos données. Notre équipe vous accompagne pour importer vos clients, devis et historiques.</p>
+        <div class="tab-feature-list">
+          <div class="tab-feature">
+            <div class="tab-feature-icon">🔄</div>
+            <div><strong>Import automatique</strong> — Clients, articles, tarifs en quelques clics</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">🎓</div>
+            <div><strong>Formation incluse</strong> — Prise en main avec un conseiller dédié</div>
+          </div>
+          <div class="tab-feature">
+            <div class="tab-feature-icon">💬</div>
+            <div><strong>Support réactif</strong> — Chat, téléphone et email 6j/7</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-screen">
+        <div class="screen-header"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-body">
+          <div style="font-size:14px;font-weight:800;margin-bottom:16px">Migration en cours…</div>
+          <div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Clients importés</span><span style="color:var(--green)">342/342 ✓</span></div>
+            <div class="mockup-bar"><div class="mockup-bar-fill" style="width:100%;background:var(--green)"></div></div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Articles & tarifs</span><span style="color:var(--green)">1 240/1 240 ✓</span></div>
+            <div class="mockup-bar"><div class="mockup-bar-fill" style="width:100%;background:var(--green)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Historique devis</span><span style="color:var(--blue)">En cours…</span></div>
+            <div class="mockup-bar"><div class="mockup-bar-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">Tout ce dont vous avez besoin</div>
+      <div class="section-sub">Un seul logiciel pour gérer l'ensemble de votre activité, sans jongler entre plusieurs outils.</div>
+    </div>
+
+    <div class="features-tabs">
+      <div class="feat-tab active" data-feat="commercial">Gestion commerciale</div>
+      <div class="feat-tab" data-feat="ops">Gestion opérationnelle</div>
+      <div class="feat-tab" data-feat="tools">Autres outils</div>
+    </div>
+
+    <div id="feat-commercial" class="feat-panel active">
+      <div class="feat-card"><div class="feat-card-icon">📄</div><h4>Devis</h4><p>Créez des devis professionnels en quelques minutes avec votre bibliothèque de prix.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">👥</div><h4>CRM & Portail client</h4><p>Centralisez vos clients, historiques et échanges dans un espace dédié.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">💰</div><h4>Bibliothèque de prix</h4><p>Vos tarifs toujours à portée de main, personnalisables par client ou chantier.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📅</div><h4>Rendez-vous & Agenda</h4><p>Synchronisez vos rendez-vous commerciaux et interventions en un seul calendrier.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🧾</div><h4>Factures & Avoirs</h4><p>Facturez instantanément depuis vos devis signés et suivez les encaissements.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🛒</div><h4>Achats & Dépenses</h4><p>Gérez vos fournisseurs, bons de commande et notes de frais.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🏦</div><h4>Connexion bancaire</h4><p>Synchronisez votre compte bancaire et rapprochez vos paiements automatiquement.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📊</div><h4>Export comptable</h4><p>Exportez vos données vers votre expert-comptable en un clic (FEC, CSV).</p></div>
+    </div>
+
+    <div id="feat-ops" class="feat-panel">
+      <div class="feat-card"><div class="feat-card-icon">🏗️</div><h4>Suivi de chantier</h4><p>Suivez l'avancement de chaque chantier avec les coûts réels et les marges.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🔧</div><h4>Gestion des interventions</h4><p>Planifiez, affectez et suivez toutes les interventions de vos équipes.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">👷</div><h4>Coordination techniciens</h4><p>Chaque technicien accède à son planning et ses missions depuis son mobile.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📱</div><h4>Rapports digitaux</h4><p>Bons d'intervention avec photos, signatures et commentaires depuis l'application mobile.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">♻️</div><h4>Bordereaux déchets (Cerfa)</h4><p>Générez les documents Cerfa réglementaires pour la traçabilité des déchets.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📦</div><h4>Gestion des stocks</h4><p>Suivez votre inventaire pièces et matériaux en temps réel.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📍</div><h4>Géolocalisation</h4><p>Localisez vos techniciens et optimisez les tournées d'interventions.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🔁</div><h4>Contrats de maintenance</h4><p>Gérez vos contrats récurrents et planifiez les visites préventives.</p></div>
+    </div>
+
+    <div id="feat-tools" class="feat-panel">
+      <div class="feat-card"><div class="feat-card-icon">⏱️</div><h4>Pointage & Temps</h4><p>Suivez les heures de travail de vos collaborateurs avec précision.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📁</div><h4>Gestion documentaire</h4><p>Centralisez devis, factures, contrats et photos par client et chantier.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🤖</div><h4>Intelligence artificielle</h4><p>Laissez l'IA pré-remplir vos devis et générer vos rapports automatiquement.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">⚙️</div><h4>Automatisations</h4><p>Créez des workflows automatiques pour relancer les impayés, envoyer des confirmations, etc.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-bg" id="pricing">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-title">Des tarifs adaptés à votre activité</div>
+      <div class="section-sub">Commencez gratuitement, évoluez selon vos besoins. Sans engagement.</div>
+    </div>
+
+    <div class="pricing-toggle">
+      <span class="toggle-label active" id="toggle-monthly">Mensuel</span>
+      <div class="toggle-switch" id="pricing-toggle">
+        <div class="toggle-knob left" id="toggle-knob"></div>
+      </div>
+      <span class="toggle-label" id="toggle-annual">Annuel</span>
+      <span class="annual-badge">-25%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- SOLO -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Solo</div>
+        <div class="pricing-desc">Idéal pour les auto-entrepreneurs</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">€</span>
+          <span class="pricing-amount" id="price-solo">15</span>
+          <span class="pricing-period">&nbsp;HT / mois</span>
+        </div>
+        <div class="pricing-note">Facturé mensuellement · Sans engagement</div>
+        <a href="#" class="btn btn-outline pricing-cta">Essai gratuit 14 jours</a>
+        <hr class="pricing-divider" />
+        <div class="pricing-feature">Devis &amp; factures illimités</div>
+        <div class="pricing-feature">1 utilisateur</div>
+        <div class="pricing-feature">Connexion bancaire</div>
+        <div class="pricing-feature">Application mobile</div>
+        <div class="pricing-feature">Support par email</div>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card popular">
+        <div class="popular-badge">⭐ Le plus vendu</div>
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-desc">Pour les TPE et PME du bâtiment</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">€</span>
+          <span class="pricing-amount" id="price-pro">49</span>
+          <span class="pricing-period">&nbsp;HT / mois</span>
+        </div>
+        <div class="pricing-note">Facturé mensuellement · Sans engagement</div>
+        <a href="#" class="btn btn-primary pricing-cta">Essai gratuit 14 jours</a>
+        <hr class="pricing-divider" />
+        <div class="pricing-feature">Tout Solo, plus :</div>
+        <div class="pricing-feature">Utilisateurs illimités</div>
+        <div class="pricing-feature">Planning &amp; interventions</div>
+        <div class="pricing-feature">Bons d'intervention mobiles</div>
+        <div class="pricing-feature">Suivi de chantier</div>
+        <div class="pricing-feature">CRM avancé</div>
+        <div class="pricing-feature">Support téléphonique</div>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Business</div>
+        <div class="pricing-desc">Idéal pour une gestion avancée</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">€</span>
+          <span class="pricing-amount" id="price-business">99</span>
+          <span class="pricing-period">&nbsp;HT / mois</span>
+        </div>
+        <div class="pricing-note">Facturé mensuellement · Sans engagement</div>
+        <a href="#" class="btn btn-outline pricing-cta">Essai gratuit 14 jours</a>
+        <hr class="pricing-divider" />
+        <div class="pricing-feature">Tout Pro, plus :</div>
+        <div class="pricing-feature">Contrats de maintenance</div>
+        <div class="pricing-feature">Gestion des stocks</div>
+        <div class="pricing-feature">Automatisations avancées</div>
+        <div class="pricing-feature">Intégrations API</div>
+        <div class="pricing-feature">Intelligence artificielle</div>
+        <div class="pricing-feature">Account manager dédié</div>
+      </div>
+    </div>
+
+    <!-- FREE PLAN -->
+    <div class="free-plan">
+      <div class="free-plan-left">
+        <h4>Formule Basique — 0 €</h4>
+        <p>Dévis et factures illimités · Bons d'intervention · Idéal pour démarrer</p>
+      </div>
+      <a href="#" class="btn btn-outline">Créer un compte gratuit</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-title">Ce que disent nos clients</div>
+      <div class="section-sub">Plus de 15 000 professionnels du bâtiment nous font confiance au quotidien.</div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"Je peux sortir un devis en 5 min devant le client. Avant ça me prenait une soirée entière. Je ne sais pas comment je faisais avant InterFast."</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">DF</div>
+          <div>
+            <div class="testimonial-name">David Fontaine</div>
+            <div class="testimonial-company">DF Climatic – Chauffagiste</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"J'ai changé 6 fois de logiciel avant de trouver InterFast. C'est de loin le plus simple et le plus complet. Et le support est vraiment réactif."</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:#16A34A">LA</div>
+          <div>
+            <div class="testimonial-name">Laurent Aubel</div>
+            <div class="testimonial-company">Les Couvreurs Occitans</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"Je regrette de pas avoir commencé plus tôt. On a gagné un temps fou sur l'administratif. Mes techniciens adorent l'appli mobile aussi."</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:#EA580C">MR</div>
+          <div>
+            <div class="testimonial-name">Morgan Remond</div>
+            <div class="testimonial-company">ACE – Électricité</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLBACK STRIP -->
+<div class="callback-strip">
+  <div class="container">
+    <div class="callback-inner">
+      <div class="callback-text">
+        <h4>Envie d'en savoir plus ?</h4>
+        <p>Nos conseillers sont disponibles pour répondre à toutes vos questions.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="tel:0184801134" class="btn btn-outline">📞 Être rappelé</a>
+        <a href="#" class="btn btn-primary">Réserver une démo</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <div class="section-title">Questions fréquentes</div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          Quels sont les moyens de paiement acceptés ?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Nous acceptons toutes les cartes bancaires (Visa, Mastercard, American Express) ainsi que les prélèvements SEPA. Vous pouvez également régler par virement bancaire pour les abonnements annuels.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment faire si je souhaite résilier mon abonnement InterFast ?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Vous pouvez résilier à tout moment depuis votre espace client dans les paramètres, ou en nous contactant par email. Votre historique et vos données restent accessibles en lecture après résiliation.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Combien coûte InterFast ?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>InterFast propose une formule gratuite ainsi que des forfaits payants à partir de 15 € HT/mois. Les tarifs s'adaptent à votre situation. Un abonnement annuel vous permet d'économiser 25 % par rapport au mensuel.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Combien de techniciens puis-je gérer sur InterFast ?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Il n'y a pas de limite au nombre de techniciens sur les formules Pro et Business. Chaque technicien dispose de son propre accès à l'application mobile pour gérer son planning et ses interventions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Je suis indépendant et travaille seul, est-ce qu'InterFast peut m'être utile ?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Absolument ! La formule Solo a été conçue spécifiquement pour les auto-entrepreneurs et artisans indépendants. Vous économiserez plusieurs heures par semaine sur la gestion administrative, les devis et la facturation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Prêt à gagner du temps sur votre gestion ?</h2>
+      <p>Rejoignez plus de 15 000 professionnels du bâtiment qui font confiance à InterFast.</p>
+      <div class="cta-banner-btns">
+        <a href="#" class="btn btn-white btn-lg">Essai gratuit 14 jours</a>
+        <a href="#" class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4)">Réserver une démo</a>
+      </div>
+      <div style="margin-top:18px;font-size:13px;opacity:.7">Sans carte bancaire · Sans engagement · Annulable à tout moment</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-icon">IF</div>
+          InterFast
+        </div>
+        <div class="footer-desc">Le logiciel de gestion tout-en-un pour les entreprises du bâtiment. Devis, facturation, planning et interventions depuis une seule application.</div>
+        <div class="footer-contact">📞 01 84 80 11 34</div>
+        <div class="footer-contact">✉️ contact@inter-fast.fr</div>
+        <div class="trust-logos">
+          <div class="trust-logo">French Tech</div>
+          <div class="trust-logo">Station F</div>
+          <div class="trust-logo">Village by CA</div>
+        </div>
+        <div class="footer-social" style="margin-top:20px">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">ig</a>
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Ressources</h5>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Guides pratiques</a></li>
+          <li><a href="#">Calculateurs</a></li>
+          <li><a href="#">Modèles de rapports</a></li>
+          <li><a href="#">Témoignages</a></li>
+          <li><a href="#">Intégrations</a></li>
+          <li><a href="#">API & Documentation</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Par métier</h5>
+        <ul>
+          <li><a href="#">Plombiers</a></li>
+          <li><a href="#">Électriciens</a></li>
+          <li><a href="#">CVC / Chauffagistes</a></li>
+          <li><a href="#">Énergies renouvelables</a></li>
+          <li><a href="#">Couvreurs</a></li>
+          <li><a href="#">Menuisiers</a></li>
+          <li><a href="#">Multi-techniques</a></li>
+          <li><a href="#">Paysagistes</a></li>
+          <li><a href="#">Peintres</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Fonctionnalités</h5>
+        <ul>
+          <li><a href="#">Devis</a></li>
+          <li><a href="#">Facturation</a></li>
+          <li><a href="#">CRM</a></li>
+          <li><a href="#">Planning</a></li>
+          <li><a href="#">Interventions</a></li>
+          <li><a href="#">Comptabilité</a></li>
+          <li><a href="#">Maintenance</a></li>
+          <li><a href="#">Stocks</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Entreprise</h5>
+        <ul>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Tarifs</a></li>
+          <li><a href="#">Sécurité des données</a></li>
+          <li><a href="#">Recrutement</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+        <div style="margin-top:20px;font-size:11px;color:#475569">ORIAS N° 21 005 348</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 InterFast. Tous droits réservés. 🇫🇷 Français</div>
+      <div class="footer-legal">
+        <a href="#">CGV</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Mentions légales</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Tabs (How it works)
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Feature tabs
+  document.querySelectorAll('.feat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.feat-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.feat-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('feat-' + tab.dataset.feat).classList.add('active');
+    });
+  });
+
+  // ── FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Pricing toggle (monthly / annual)
+  const prices = { solo: [15, 11], pro: [49, 37], business: [99, 74] };
+  let annual = false;
+  document.getElementById('pricing-toggle').addEventListener('click', () => {
+    annual = !annual;
+    document.getElementById('toggle-knob').className = 'toggle-knob ' + (annual ? 'right' : 'left');
+    document.getElementById('toggle-monthly').classList.toggle('active', !annual);
+    document.getElementById('toggle-annual').classList.toggle('active', annual);
+    const i = annual ? 1 : 0;
+    document.getElementById('price-solo').textContent = prices.solo[i];
+    document.getElementById('price-pro').textContent = prices.pro[i];
+    document.getElementById('price-business').textContent = prices.business[i];
+  });
+</script>
+</body>
+</html>
