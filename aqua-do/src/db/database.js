@@ -23,6 +23,7 @@ export const PARAMS_DEFAUT = [
   { cle: 'taux_urssaf_mo',        valeur: '22.9' },
   { cle: 'taux_mo_horaire',       valeur: '45' },
   { cle: 'taux_tva',              valeur: '10' },
+  { cle: 'taux_tva_achat',       valeur: '20' },
   { cle: 'validite_devis',        valeur: '30' },
   { cle: 'objectif_benefice',     valeur: '400' },
   { cle: 'mentions_legales',      valeur: 'Devis valable 30 jours. TVA non applicable, art. 293 B du CGI si applicable.' },

@@ -39,10 +39,10 @@ export function calculerDevis(unites = [], matdivs = [], mo = {}, tauxTVA = '10'
  * Calcule la rentabilité nette (Micro BIC)
  * @param {number} caMatHT       — CA marchandises HT (revente mat + matdiv)
  * @param {number} caMOHT        — CA main d'œuvre HT
- * @param {number} coutAchatHT   — Coût d'achat total HT (mat + matdiv)
+ * @param {number} coutAchatTTC  — Coût d'achat total TTC (auto-entrepreneur paie TTC, TVA non récupérable)
  * @param {Object} params        — { taux_urssaf_mat, taux_urssaf_mo }
  */
-export function calculerRentabilite(caMatHT, caMOHT, coutAchatHT, params = {}) {
+export function calculerRentabilite(caMatHT, caMOHT, coutAchatTTC, params = {}) {
   const tauxMat = parseFloat(params.taux_urssaf_mat || 13.3) / 100
   const tauxMO  = parseFloat(params.taux_urssaf_mo  || 22.9) / 100
 
@@ -50,7 +50,7 @@ export function calculerRentabilite(caMatHT, caMOHT, coutAchatHT, params = {}) {
   const chargesURSSAF_mo  = caMOHT  * tauxMO
   const totalCharges      = chargesURSSAF_mat + chargesURSSAF_mo
 
-  const beneficeNet = caMatHT - chargesURSSAF_mat + caMOHT - chargesURSSAF_mo - coutAchatHT
+  const beneficeNet = caMatHT - chargesURSSAF_mat + caMOHT - chargesURSSAF_mo - coutAchatTTC
 
   return {
     caMatHT:           round2(caMatHT),
@@ -58,17 +58,17 @@ export function calculerRentabilite(caMatHT, caMOHT, coutAchatHT, params = {}) {
     chargesURSSAF_mat: round2(chargesURSSAF_mat),
     chargesURSSAF_mo:  round2(chargesURSSAF_mo),
     totalCharges:      round2(totalCharges),
-    coutAchatHT:       round2(coutAchatHT),
+    coutAchatTTC:      round2(coutAchatTTC),
     beneficeNet:       round2(beneficeNet),
   }
 }
 
 /**
  * Back-calcul : matdiv HT nécessaire pour atteindre un objectif de bénéfice net
- * Formule : matdiv_revente = (B + coutAchat + chargesMO - caMO_net) / (1 - tauxMat)
+ * Formule : matdiv_revente = (B + coutAchatTTC + chargesMO - caMO_net) / (1 - tauxMat)
  * où caMO_net = caMOHT - chargesURSSAF_mo
  */
-export function backCalcMatdiv(objectif, caMOHT, coutAchatHT, matAchatHT, params = {}) {
+export function backCalcMatdiv(objectif, caMOHT, coutAchatTTC, matAchatHT, params = {}) {
   const tauxMat = parseFloat(params.taux_urssaf_mat || 13.3) / 100
   const tauxMO  = parseFloat(params.taux_urssaf_mo  || 22.9) / 100
 
@@ -77,12 +77,10 @@ export function backCalcMatdiv(objectif, caMOHT, coutAchatHT, matAchatHT, params
 
   // caMatHT_total = matUnites_revente + matdiv_revente
   // On cherche matdiv_revente tel que:
-  // (caMatHT_total)*(1-tauxMat) + moNet - coutAchatHT = objectif
-  // matdiv_revente*(1-tauxMat) = objectif - moNet + coutAchatHT - caMatActuel_unite*(1-tauxMat)
-  // Ici on suppose caMatActuel_unite = matAchatHT * coeffRevente (fourni par caller)
+  // (caMatHT_total)*(1-tauxMat) + moNet - coutAchatTTC = objectif
   // Simplification : on retourne le montant TOTAL de CA mat nécessaire
 
-  const numerateur  = objectif - moNet + coutAchatHT
+  const numerateur  = objectif - moNet + coutAchatTTC
   const denominateur = 1 - tauxMat
 
   if (denominateur === 0) return null

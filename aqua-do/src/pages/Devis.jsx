@@ -56,15 +56,17 @@ export default function Devis() {
     [unites, matdivs, mo, params.taux_tva]
   )
 
-  const coutAchatHT = useMemo(() => {
+  // Auto-entrepreneur non assujetti TVA : le coût réel = prixAchatHT × (1 + tauxTVAachat)
+  const coutAchatTTC = useMemo(() => {
+    const tauxTVAachat = parseFloat(params.taux_tva_achat || 20) / 100
     const matAchat = unites.reduce((s, u) => s + (parseFloat(u.prixAchat) || 0) * (parseInt(u.qte) || 1), 0)
     const divAchat = matdivs.reduce((s, m) => s + (parseFloat(m.prixAchat) || 0) * (parseFloat(m.qte) || 1), 0)
-    return matAchat + divAchat
-  }, [unites, matdivs])
+    return (matAchat + divAchat) * (1 + tauxTVAachat)
+  }, [unites, matdivs, params])
 
   const rentabilite = useMemo(() =>
-    calculerRentabilite(totaux.totalMatHT + totaux.totalMatdivHT, totaux.totalMOHT, coutAchatHT, params),
-    [totaux, coutAchatHT, params]
+    calculerRentabilite(totaux.totalMatHT + totaux.totalMatdivHT, totaux.totalMOHT, coutAchatTTC, params),
+    [totaux, coutAchatTTC, params]
   )
 
   async function handleSave() {
@@ -83,7 +85,7 @@ export default function Devis() {
         tva: totaux.tva,
         caMatHT: totaux.totalMatHT + totaux.totalMatdivHT,
         caMOHT: totaux.totalMOHT,
-        coutAchatHT,
+        coutAchatTTC,
         totalCharges: rentabilite.totalCharges,
         beneficeNet: rentabilite.beneficeNet,
         lignesData: JSON.stringify({ unites, matdivs, mo }),
@@ -145,7 +147,7 @@ export default function Devis() {
             onObjectifChange={setObjectif}
             beneficeNet={rentabilite.beneficeNet}
             caMOHT={totaux.totalMOHT}
-            coutAchatHT={coutAchatHT}
+            coutAchatHT={coutAchatTTC}
             params={params}
           />
 

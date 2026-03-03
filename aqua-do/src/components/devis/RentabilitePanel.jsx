@@ -3,7 +3,7 @@ import { formatEuro } from '../../utils/formatters'
 import { couleurBenefice } from '../../utils/calculs'
 
 export default function RentabilitePanel({ rentabilite, objectif = 0 }) {
-  const { caMatHT, caMOHT, chargesURSSAF_mat, chargesURSSAF_mo, totalCharges, coutAchatHT, beneficeNet } = rentabilite
+  const { caMatHT, caMOHT, chargesURSSAF_mat, chargesURSSAF_mo, totalCharges, coutAchatTTC, beneficeNet } = rentabilite
 
   const couleur = couleurBenefice(beneficeNet, objectif)
 
@@ -27,7 +27,7 @@ export default function RentabilitePanel({ rentabilite, objectif = 0 }) {
         <div className="divider" />
         <Ligne label="Total charges URSSAF" value={-totalCharges} negative bold />
         <div className="divider" />
-        <Ligne label="Coût d'achat matériel" value={-coutAchatHT} negative />
+        <Ligne label="Coût d'achat matériel (TTC)" value={-coutAchatTTC} negative />
       </div>
 
       {/* Bénéfice net */}

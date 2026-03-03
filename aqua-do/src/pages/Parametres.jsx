@@ -16,6 +16,7 @@ export default function Parametres() {
     taux_urssaf_mo: '22.9',
     taux_mo_horaire: '45',
     taux_tva: '10',
+    taux_tva_achat: '20',
     validite_devis: '30',
     objectif_benefice: '400',
     mentions_legales: '',
@@ -144,7 +145,7 @@ export default function Parametres() {
 
           <div><label className="field-label">Coefficient de revente matériel</label>
             <input className="input-field" value={form.coeff_revente} onChange={e => set('coeff_revente', e.target.value)} inputMode="decimal" />
-            <p className="text-xs text-gris-texte mt-1">Ex: 1.71 = achat × 1,71 = prix de vente HT</p></div>
+            <p className="text-xs text-gris-texte mt-1">Ex: 1.71 = prix achat HT × 1,71 = prix de vente HT client</p></div>
 
           <div className="grid grid-cols-2 gap-3">
             <div><label className="field-label">URSSAF marchandises (%)</label>
@@ -156,7 +157,7 @@ export default function Parametres() {
           <div className="grid grid-cols-2 gap-3">
             <div><label className="field-label">Taux MO horaire (€/h)</label>
               <input className="input-field" value={form.taux_mo_horaire} onChange={e => set('taux_mo_horaire', e.target.value)} inputMode="decimal" /></div>
-            <div><label className="field-label">TVA par défaut (%)</label>
+            <div><label className="field-label">TVA vente client (%)</label>
               <div className="flex gap-2">
                 {['10', '20'].map(t => (
                   <button key={t} onClick={() => set('taux_tva', t)}
@@ -167,6 +168,12 @@ export default function Parametres() {
                 ))}
               </div>
             </div>
+          </div>
+
+          <div>
+            <label className="field-label">TVA sur achats fournisseurs (%)</label>
+            <input className="input-field" value={form.taux_tva_achat} onChange={e => set('taux_tva_achat', e.target.value)} inputMode="decimal" />
+            <p className="text-xs text-gris-texte mt-1">Non récupérable (auto-entrepreneur). Utilisé pour calculer le coût réel TTC de vos achats.</p>
           </div>
 
           <div><label className="field-label">Objectif bénéfice net par défaut (€)</label>

@@ -20,7 +20,7 @@ export function exportExcel(devisList = [], params = {}) {
     'TVA':               d.tva || 0,
     'Total TTC':         d.totalTTC || 0,
     'Charges URSSAF':    d.totalCharges || 0,
-    'Coût Achat HT':     d.coutAchatHT || 0,
+    'Coût Achat TTC':    d.coutAchatTTC || 0,
     'Bénéfice Net':      d.beneficeNet || 0,
     'Statut':            d.statut || 'en_cours',
   }))
@@ -62,7 +62,8 @@ export function exportExcel(devisList = [], params = {}) {
     { 'Paramètre': 'Taux URSSAF prestations (%)',  'Valeur': params.taux_urssaf_mo || 22.9 },
     { 'Paramètre': 'Coefficient revente matériel', 'Valeur': params.coeff_revente || 1.71 },
     { 'Paramètre': 'Taux MO horaire (€/h)',        'Valeur': params.taux_mo_horaire || 45 },
-    { 'Paramètre': 'TVA (%)',                       'Valeur': params.taux_tva || 10 },
+    { 'Paramètre': 'TVA vente (%)',                 'Valeur': params.taux_tva || 10 },
+    { 'Paramètre': 'TVA achat (%)',                 'Valeur': params.taux_tva_achat || 20 },
     { 'Paramètre': 'Export généré le',              'Valeur': formatDate(new Date().toISOString()) },
   ]
 
