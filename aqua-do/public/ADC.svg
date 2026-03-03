@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Fond circulaire bleu -->
+  <circle cx="100" cy="100" r="95" fill="#4A90D9"/>
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#2C6FAC" stroke-width="4"/>
+
+  <!-- Arc décoratif anthracite -->
+  <path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="#3D3D3D" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Flocon de neige stylisé -->
+  <g transform="translate(100,85)" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+    <line x1="0" y1="-25" x2="0" y2="25"/>
+    <line x1="-25" y1="0" x2="25" y2="0"/>
+    <line x1="-18" y1="-18" x2="18" y2="18"/>
+    <line x1="18" y1="-18" x2="-18" y2="18"/>
+    <!-- Branches -->
+    <line x1="-8" y1="-25" x2="0" y2="-17"/>
+    <line x1="8" y1="-25" x2="0" y2="-17"/>
+    <line x1="-8" y1="25" x2="0" y2="17"/>
+    <line x1="8" y1="25" x2="0" y2="17"/>
+    <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- Texte ADC -->
+  <text x="100" y="148" font-family="Arial Black, sans-serif" font-size="28" font-weight="900"
+        fill="#FFFFFF" text-anchor="middle" letter-spacing="4">ADC</text>
+
+  <!-- Texte sous-titre -->
+  <text x="100" y="168" font-family="Arial, sans-serif" font-size="9" font-weight="500"
+        fill="#A8D4F5" text-anchor="middle" letter-spacing="1">CLIMATISATION</text>
+</svg>
